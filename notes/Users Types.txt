@@ -1,0 +1,48 @@
+Users Types:
+
+1)Admin: all client, all user manage and final publish
+2)Content creator/Designer: image , video upload  , caption ,create post
+3)Manager: Post check, approve ,reject
+4)Client/customer: view own post, approve and change
+
+Post approval work flow:
+Draft -> pending approval->approve/rejected ->published
+=>create post->manager ->client ->admin
+
+1.Admin:
+	login
+	dashboard show
+	client managing
+	see all post
+	user managing
+	publish
+	see calendar
+
+2.Content creator/Designer:
+	login
+	make a post
+	upload image/video
+	write caption
+	set the date
+	save the draft
+	send to make approval
+	update rejected post
+
+3.Manager:
+	login
+	see pending post
+	check post
+	approve/reject
+	give feedback
+	send to client
+	see calendar
+	
+4.Client/customer:
+	login
+	see all own post
+	see calendar
+	approve/change
+	comment
+	view all published post
+
+Total Page= Admin 7 + Creator 5 + Manager 6 + client 5 + login 1 =25

@@ -1,0 +1,73 @@
+->i am developer , i want social media management system bca-6 internship mern stack , explain me in easy language.
+->Social Media Management System (BCA Semester 6 – MERN Stack), create MongoDB collections.
+
+1. Users Collection
+- User ID
+- Name
+- Email
+- Password
+- Mobile Number
+- Role 
+- Profile Image
+- Status
+- Created Date
+
+2. Channels Collection
+- Channel ID
+- Channel Name
+- Channel Type
+- Channel URL
+- Channel Logo
+- Description
+- Created By (Admin)
+- Status
+
+3. Clients Collection
+- Client ID
+- Client Name
+- Email
+- Mobile Number
+- Company Name
+- Address
+- Status
+
+4. Media Collection
+- Media ID
+- File Name
+- File Type
+- File URL
+- Uploaded By
+- Uploaded Date
+
+5. Posts Collection
+- Post ID
+- Post Title
+- Caption
+- Media ID
+- Channel ID
+- Created By
+- Post category
+- Post Status
+- Created Date
+
+6. Comments Collection
+- Comment ID
+- Post ID
+- User ID
+- Comment Text
+- Created Date
+
+7. Calendars Collection
+- Calendar ID
+- Post ID
+- Channel ID
+- Scheduled Date
+- Scheduled Time
+- Status
+
+8. ActivityLogs Collection
+- Activity ID
+- User ID
+- Activity Type
+- Description
+- Activity Date
