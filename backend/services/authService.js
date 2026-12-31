@@ -38,6 +38,9 @@ const registerUserService = async (userData) => {
 const loginUserService = async (email, password) => {
     // Find User
     const user = await User.findOne({ email });
+    console.log("User Found:", user);
+    console.log("User ID:", user ? user._id : "No User");
+
 
     if (!user) {
         throw new Error("Invalid Email or Password");
