@@ -90,12 +90,13 @@ function EditUser() {
     };
 
     return (
-        <div>
-            <h1>Edit User</h1>
+        <div className="form-page">
+            <h1 className="form-page-heading">Edit User</h1>
+            <p className="form-page-intro">Update this team member details and access.</p>
 
             {error && <p style={{ color: "red" }}>{error}</p>}
 
-            <form onSubmit={handleSubmit}>
+            <form className="form-card" onSubmit={handleSubmit}>
                 <label>Name:</label>
                 <input
                     name="name"

@@ -1,5 +1,6 @@
 
 const jwt = require("jsonwebtoken");
+const mongoose = require("mongoose");
 const User = require("../models/User");
 
 // Protect Routes
@@ -23,9 +24,16 @@ const protect = async (req, res, next) => {
         // Verify Token
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        // Find user using string ID or ObjectId
+        // Match both legacy string IDs and MongoDB ObjectId user IDs.
+        const decodedId = String(decoded.id || decoded._id || decoded.userId || decoded.sub || "");
+        if (!decodedId) {
+            return res.status(401).json({ message: "Invalid authentication token." });
+        }
+        const userQuery = /^[0-9a-fA-F]{24}$/.test(decodedId)
+            ? { $or: [{ _id: decodedId }, { _id: new mongoose.Types.ObjectId(decodedId) }] }
+            : { _id: decodedId };
         const user = await User.collection.findOne(
-            { _id: decoded.id },
+            userQuery,
             { projection: { password: 0 } }
         );
 

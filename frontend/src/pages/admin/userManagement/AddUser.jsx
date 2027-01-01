@@ -57,10 +57,11 @@ function AddUser() {
     };
 
     return (
-        <div>
-            <h1>Add New User</h1>
+        <div className="form-page">
+            <h1 className="form-page-heading">Add New User</h1>
+            <p className="form-page-intro">Create an account and assign the right workspace role.</p>
 
-            <form onSubmit={handleSubmit}>
+            <form className="form-card" onSubmit={handleSubmit}>
                 <label>Name:</label>
                 <input
                     type="text"

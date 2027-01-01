@@ -86,12 +86,13 @@ function EditPost() {
     };
 
     return (
-        <div>
-            <h2>Edit Post</h2>
+        <div className="form-page">
+            <h1 className="form-page-heading">Edit Post</h1>
+            <p className="form-page-intro">Refine the content and settings for this post.</p>
 
             {error && <p>{error}</p>}
 
-            <form onSubmit={handleSubmit}>
+            <form className="form-card" onSubmit={handleSubmit}>
                 <input
                     type="text"
                     name="postTitle"

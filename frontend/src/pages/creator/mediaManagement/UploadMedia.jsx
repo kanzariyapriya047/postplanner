@@ -43,12 +43,13 @@ function UploadMedia() {
     };
 
     return (
-        <div>
-            <h2>Upload Media</h2>
+        <div className="form-page">
+            <h1 className="form-page-heading">Upload Media</h1>
+            <p className="form-page-intro">Add an image or video to your shared content library.</p>
 
             {error && <p>{error}</p>}
 
-            <form onSubmit={handleSubmit}>
+            <form className="form-card" onSubmit={handleSubmit}>
                 <label>Select Image or Video:</label>
                 <br /><br />
 

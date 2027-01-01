@@ -88,12 +88,13 @@ function EditChannel() {
     };
 
     return (
-        <div>
-            <h2>Edit Channel</h2>
+        <div className="form-page">
+            <h1 className="form-page-heading">Edit Channel</h1>
+            <p className="form-page-intro">Update channel details and availability.</p>
 
             {error && <p>{error}</p>}
 
-            <form onSubmit={handleSubmit}>
+            <form className="form-card" onSubmit={handleSubmit}>
                 <input
                     type="text"
                     name="channelName"

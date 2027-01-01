@@ -45,19 +45,27 @@ function ViewUserDetails() {
     }
 
     return (
-        <div>
-            <h1>User Details</h1>
-
-            <p><strong>Name:</strong> {user.name}</p>
-            <p><strong>Email:</strong> {user.email}</p>
-            <p><strong>Mobile Number:</strong> {user.mobileNumber}</p>
-            <p><strong>Role:</strong> {user.role}</p>
-            <p><strong>Status:</strong> {user.status}</p>
-
-            <button onClick={() => navigate("/admin/users")}>
-                Back to User List
-            </button>
-        </div>
+        <section className="detail-page">
+            <div className="detail-heading">
+                <span className="detail-eyebrow">TEAM DIRECTORY</span>
+                <h1 className="detail-title">User details</h1>
+                <p>Account information and workspace access.</p>
+            </div>
+            <div className="detail-card">
+                <div className="detail-identity">
+                    <span className="detail-avatar">{user.name?.trim()?.charAt(0)?.toUpperCase() || "U"}</span>
+                    <div><h2>{user.name}</h2><p>{user.email}</p></div>
+                    <span className={`detail-badge ${user.status === "Active" ? "is-active" : "is-inactive"}`}>{user.status || "Status unavailable"}</span>
+                </div>
+                <div className="detail-grid">
+                    <div className="detail-item"><span>Full name</span><strong>{user.name || "Not provided"}</strong></div>
+                    <div className="detail-item"><span>Email address</span><strong>{user.email || "Not provided"}</strong></div>
+                    <div className="detail-item"><span>Mobile number</span><strong>{user.mobileNumber || "Not provided"}</strong></div>
+                    <div className="detail-item"><span>Workspace role</span><strong>{user.role || "Not assigned"}</strong></div>
+                </div>
+                <div className="detail-actions"><button onClick={() => navigate("/admin/users")}>Back to User List</button></div>
+            </div>
+        </section>
     );
 }
 

@@ -76,12 +76,13 @@ function CreatePost() {
     };
 
     return (
-        <div>
-            <h2>Create New Post</h2>
+        <div className="form-page">
+            <h1 className="form-page-heading">Create New Post</h1>
+            <p className="form-page-intro">Shape your next post and choose where it will be published.</p>
 
             {error && <p>{error}</p>}
 
-            <form onSubmit={handleSubmit}>
+            <form className="form-card" onSubmit={handleSubmit}>
                 <input
                     type="text"
                     name="postTitle"

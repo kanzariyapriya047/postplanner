@@ -26,7 +26,7 @@ const FeedbackForm = ({
     };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form className="form-card" onSubmit={handleSubmit}>
             <div className="form-group">
                 <label>Select Post</label>
 

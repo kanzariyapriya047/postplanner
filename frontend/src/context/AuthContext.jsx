@@ -6,13 +6,16 @@ import { API_BASE_URL } from "../utils/constants";
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(
-        JSON.parse(localStorage.getItem("user")) || null
-    );
-
-    const [token, setToken] = useState(
-        localStorage.getItem("token") || null
-    );
+    const [token, setToken] = useState(() => localStorage.getItem("token") || null);
+    const [user, setUser] = useState(() => {
+        if (!localStorage.getItem("token")) return null;
+        try {
+            return JSON.parse(localStorage.getItem("user")) || null;
+        } catch {
+            localStorage.removeItem("user");
+            return null;
+        }
+    });
 
     // Login Function
     const login = async (email, password) => {

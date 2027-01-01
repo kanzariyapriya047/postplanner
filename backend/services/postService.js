@@ -14,7 +14,8 @@ const getAllPostsService = async () => {
 
 // Get Post By ID Service
 const getPostByIdService = async (postId) => {
-    const post = await Post.findById(postId);
+    const post = await Post.findById(postId)
+        .populate("channelId", "channelName");
 
     if (!post) {
         throw new Error("Post Not Found");

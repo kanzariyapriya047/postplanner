@@ -1,4 +1,5 @@
 const ActivityLog = require("../models/ActivityLog");
+const User = require("../models/User");
 
 // Add Activity Log
 const addActivityLog = async (req, res) => {
@@ -18,11 +19,22 @@ const addActivityLog = async (req, res) => {
 // Get All Activity Logs
 const getAllActivityLogs = async (req, res) => {
     try {
-        const activityLogs = await ActivityLog.find();
+        const activityLogs = await ActivityLog.find().lean();
+        const users = await User.collection.find({}, { projection: { name: 1 } }).toArray();
+        const usersById = new Map(users.map((user) => [String(user._id), user]));
+        const activitiesWithUsers = activityLogs.map((activity) => {
+            const userId = String(activity.userId);
+            const user = usersById.get(userId);
+
+            return {
+                ...activity,
+                userId: user ? { _id: userId, name: user.name } : { _id: userId, name: "" }
+            };
+        });
 
         res.status(200).json({
             message: "Activity Logs Fetched Successfully",
-            data: activityLogs
+            data: activitiesWithUsers
         });
     } catch (error) {
         res.status(500).json({ message: error.message });

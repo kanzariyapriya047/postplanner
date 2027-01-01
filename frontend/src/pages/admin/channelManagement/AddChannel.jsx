@@ -52,12 +52,13 @@ function AddChannel() {
     };
 
     return (
-        <div>
-            <h2>Add New Channel</h2>
+        <div className="form-page">
+            <h1 className="form-page-heading">Add New Channel</h1>
+            <p className="form-page-intro">Connect a social profile to your publishing workspace.</p>
 
             {error && <p>{error}</p>}
 
-            <form onSubmit={handleSubmit}>
+            <form className="form-card" onSubmit={handleSubmit}>
                 <input
                     type="text"
                     name="channelName"

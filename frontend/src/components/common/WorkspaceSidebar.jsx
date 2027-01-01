@@ -1,21 +1,8 @@
-import { useContext } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
-import { AuthContext } from "../../context/AuthContext";
+import { NavLink } from "react-router-dom";
 import "./TableStyles.css";
 import "./WorkspaceSidebar.css";
 
-function WorkspaceSidebar({ items, label, profileTo }) {
-    const { user, logout } = useContext(AuthContext);
-    const navigate = useNavigate();
-
-    const handleLogout = () => {
-        logout();
-        navigate("/login");
-    };
-
-    const displayName = user?.name || user?.email || "Workspace account";
-    const initial = displayName.trim().charAt(0).toUpperCase() || "U";
-
+function WorkspaceSidebar({ items, label }) {
     return (
         <aside className="workspace-sidebar" aria-label={`${label} workspace sidebar`}>
             <div className="workspace-sidebar-heading">
@@ -36,13 +23,6 @@ function WorkspaceSidebar({ items, label, profileTo }) {
                     </NavLink>
                 ))}
             </nav>
-            <div className="workspace-sidebar-account">
-                <div className="workspace-account-user"><span className="workspace-account-avatar">{initial}</span><div><strong>{displayName}</strong><small>{user?.role || label}</small></div></div>
-                <div className="workspace-account-actions">
-                    <NavLink className={({ isActive }) => `workspace-account-link${isActive ? " is-active" : ""}`} to={profileTo}>My profile</NavLink>
-                    <button className="workspace-account-logout" type="button" onClick={handleLogout}>Log out</button>
-                </div>
-            </div>
             <div className="workspace-sidebar-foot"><span className="workspace-sidebar-status" /> Your workspace is ready</div>
         </aside>
     );

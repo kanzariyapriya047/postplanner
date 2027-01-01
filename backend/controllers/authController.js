@@ -64,8 +64,10 @@ const loginUser = async (req, res) => {
 // Get User Profile
 const getProfile = async (req, res) => {
     try {
-        const user = await User.findById(req.user._id)
-            .select("-password");
+        const user = await User.collection.findOne(
+            { _id: req.user._id },
+            { projection: { password: 0 } }
+        );
 
         if (!user) {
             return res.status(404).json({

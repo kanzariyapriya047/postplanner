@@ -8,7 +8,9 @@ const createCalendarService = async (calendarData) => {
 
 // Get All Calendar Entries
 const getAllCalendarsService = async () => {
-    const calendars = await Calendar.find();
+    const calendars = await Calendar.find()
+        .populate("postId", "postTitle")
+        .populate("channelId", "channelName");
     return calendars;
 };
 

@@ -30,7 +30,7 @@ const UserForm = ({
     };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form className="form-card" onSubmit={handleSubmit}>
             <div className="form-group">
                 <label>Name</label>
                 <input
