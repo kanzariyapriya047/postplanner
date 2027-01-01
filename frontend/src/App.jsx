@@ -7,6 +7,7 @@ import ManagerLayout from "./layouts/ManagerLayout";
 import ClientLayout from "./layouts/ClientLayout";
 
 // Common Pages
+import Home from "./pages/common/Home";
 import Login from "./pages/common/Login";
 import Registration from "./pages/common/Registration";
 
@@ -78,6 +79,7 @@ function App() {
         <BrowserRouter>
             <Routes>
                 {/* Common */}
+                <Route path="/" element={<Home />} />
                 <Route path="/" element={<Navigate to="/login" />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Registration />} />

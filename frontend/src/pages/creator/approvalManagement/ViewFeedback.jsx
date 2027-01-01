@@ -22,8 +22,18 @@ function ViewFeedback() {
                 );
 
                 setFeedback(response.data.data || response.data);
+
             } catch (error) {
-                setError("Unable to load feedback.");
+                console.error(
+                    "Feedback Error:",
+                    error.response?.data || error.message
+                );
+
+                setError(
+                    error.response?.data?.message ||
+                    error.message ||
+                    "Unable to load feedback."
+                );
             }
         };
 
@@ -54,7 +64,9 @@ function ViewFeedback() {
                                 <td>
                                     {item.postId?.postTitle || item.postId}
                                 </td>
-                                <td>{item.commentText || item.feedbackText}</td>
+                                <td>
+                                    {item.commentText || item.feedbackText}
+                                </td>
                                 <td>
                                     {item.createdDate
                                         ? new Date(item.createdDate).toLocaleDateString()

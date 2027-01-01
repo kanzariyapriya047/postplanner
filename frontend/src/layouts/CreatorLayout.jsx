@@ -1,36 +1,26 @@
+import { Outlet } from "react-router-dom";
+import BrandLogo from "../components/common/BrandLogo";
+import WorkspaceNavigation from "../components/common/WorkspaceNavigation";
 
-import { Link, Outlet } from "react-router-dom";
+const navigation = [
+    { label: "Dashboard", to: "/creator/dashboard" },
+    { label: "My posts", to: "/creator/posts" },
+    { label: "Create post", to: "/creator/posts/create" },
+    { label: "Drafts", to: "/creator/posts/drafts" },
+    { label: "Upload media", to: "/creator/media/upload" },
+    { label: "Media library", to: "/creator/media" },
+    { label: "Submit for approval", to: "/creator/approvals/submit" },
+    { label: "Post status", to: "/creator/approvals/status" },
+    { label: "Feedback", to: "/creator/approvals/feedback" },
+    { label: "Calendar", to: "/creator/calendar" },
+];
 
 function CreatorLayout() {
     return (
         <div>
-            <h2>PostPlanner - Creator Panel</h2>
-
-            <nav>
-                <Link to="/creator/dashboard">Dashboard</Link>
-                {" | "}
-                <Link to="/creator/posts">My Posts</Link>
-                {" | "}
-                <Link to="/creator/posts/create">Create Post</Link>
-                {" | "}
-                <Link to="/creator/posts/drafts">Drafts</Link>
-                {" | "}
-                <Link to="/creator/media/upload">Upload Media</Link>
-                {" | "}
-                <Link to="/creator/media">Media Library</Link>
-                {" | "}
-                <Link to="/creator/approvals/submit">Submit For Approval</Link>
-                {" | "}
-                <Link to="/creator/approvals/status">Post Status</Link>
-                {" | "}
-                <Link to="/creator/approvals/feedback">View Feedback</Link>
-                {" | "}
-                <Link to="/creator/calendar">Post Calendar</Link>
-            </nav>
-
-            <hr />
-
-            <Outlet />
+            <header className="role-brand-header"><BrandLogo /><span>Creator workspace</span></header>
+            <WorkspaceNavigation items={navigation} label="Creator" />
+            <main><Outlet /></main>
         </div>
     );
 }

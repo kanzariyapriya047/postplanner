@@ -1,55 +1,28 @@
+import { Outlet } from "react-router-dom";
+import BrandLogo from "../components/common/BrandLogo";
+import WorkspaceNavigation from "../components/common/WorkspaceNavigation";
 
-import { Link, Outlet } from "react-router-dom";
+const navigation = [
+    { label: "Dashboard", to: "/admin/dashboard" },
+    { label: "Users", to: "/admin/users" },
+    { label: "Clients", to: "/admin/clients" },
+    { label: "Channels", to: "/admin/channels" },
+    { label: "Calendar", to: "/admin/calendar" },
+    { label: "Publishing", to: "/admin/publishing" },
+    { label: "Scheduled", to: "/admin/publishing/scheduled" },
+    { label: "Published", to: "/admin/publishing/published" },
+    { label: "Failed", to: "/admin/publishing/failed" },
+    { label: "History", to: "/admin/publishing/history" },
+    { label: "Activity", to: "/admin/activity-logs" },
+    { label: "Settings", to: "/admin/settings" },
+];
 
 function AdminLayout() {
     return (
         <div>
-            <header>
-                <h2>PostPlanner Admin Panel</h2>
-
-                <nav>
-                    <Link to="/admin/dashboard">Dashboard</Link>
-                    {" | "}
-
-                    <Link to="/admin/users">Users</Link>
-                    {" | "}
-
-                    <Link to="/admin/clients">Clients</Link>
-                    {" | "}
-
-                    <Link to="/admin/channels">Channels</Link>
-                    {" | "}
-
-                    <Link to="/admin/calendar">Calendar</Link>
-                    {" | "}
-
-                    <Link to="/admin/publish">Publishing</Link>
-                    {" | "}
-
-                    <Link to="/admin/publish/scheduled">Scheduled</Link>
-                    {" | "}
-
-                    <Link to="/admin/publish/published">Published</Link>
-                    {" | "}
-
-                    <Link to="/admin/publish/failed">Failed</Link>
-                    {" | "}
-
-                    <Link to="/admin/publish/history">History</Link>
-                    {" | "}
-
-                    <Link to="/admin/activity-logs">Activity Logs</Link>
-                    {" | "}
-
-                    <Link to="/admin/settings">Settings</Link>
-                </nav>
-            </header>
-
-            <hr />
-
-            <main>
-                <Outlet />
-            </main>
+            <header className="role-brand-header"><BrandLogo /><span>Admin workspace</span></header>
+            <WorkspaceNavigation items={navigation} label="Admin" />
+            <main><Outlet /></main>
         </div>
     );
 }

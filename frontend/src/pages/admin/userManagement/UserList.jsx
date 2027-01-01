@@ -22,7 +22,12 @@ function UserList() {
                     }
                 );
 
-                setUsers(response.data.data || response.data);
+                const userData = response.data.data || response.data;
+
+                console.log("Complete API Response:", response.data);
+                console.table(userData);
+
+setUsers(userData);
             } catch (error) {
                 setError(
                     error.response?.data?.message ||
@@ -57,24 +62,36 @@ function UserList() {
                 </thead>
 
                 <tbody>
-                    {users.map((user) => (
-                        <tr key={user._id || user.id}>
-                            <td>{user.name}</td>
-                            <td>{user.email}</td>
-                            <td>{user.mobileNumber}</td>
-                            <td>{user.role}</td>
-                            <td>{user.status}</td>
-                            <td>
-                                <Link to={`/admin/users/view/${user._id || user.id}`}>
-                                    View
-                                </Link>
-                                {" | "}
-                                <Link to={`/admin/users/edit/${user._id || user.id}`}>
-                                    Edit
-                                </Link>
-                            </td>
-                        </tr>
-                    ))}
+                    {users.map((user) => {
+                        const userId = user._id || user.id;
+
+                        return (
+                            <tr key={userId || user.email}>
+                                <td>{user.name}</td>
+                                <td>{user.email}</td>
+                                <td>{user.mobileNumber}</td>
+                                <td>{user.role}</td>
+                                <td>{user.status}</td>
+                                <td>
+                                    {userId ? (
+                                        <>
+                                            <Link to={`/admin/users/view/${userId}`}>
+                                                View
+                                            </Link>
+
+                                            {" | "}
+
+                                            <Link to={`/admin/users/edit/${userId}`}>
+                                                Edit
+                                            </Link>
+                                        </>
+                                    ) : (
+                                        "User ID missing"
+                                    )}
+                                </td>
+                            </tr>
+                        );
+                    })}
                 </tbody>
             </table>
 

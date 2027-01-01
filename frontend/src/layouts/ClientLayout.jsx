@@ -1,58 +1,24 @@
+import { Outlet } from "react-router-dom";
+import BrandLogo from "../components/common/BrandLogo";
+import WorkspaceNavigation from "../components/common/WorkspaceNavigation";
 
-import { Link, Outlet } from "react-router-dom";
+const navigation = [
+    { label: "Dashboard", to: "/client/dashboard" },
+    { label: "Assigned posts", to: "/client/posts" },
+    { label: "Review posts", to: "/client/review" },
+    { label: "Request changes", to: "/client/review/request-changes" },
+    { label: "Approval history", to: "/client/review/history" },
+    { label: "Feedback", to: "/client/feedback" },
+    { label: "Calendar", to: "/client/calendar" },
+    { label: "Scheduled", to: "/client/calendar/scheduled" },
+];
 
 function ClientLayout() {
     return (
         <div>
-            <h2>PostPlanner - Client Panel</h2>
-
-            <nav>
-                <ul>
-                    <li>
-                        <Link to="/client/dashboard">Dashboard</Link>
-                    </li>
-
-                    <li>
-                        <Link to="/client/posts">My Assigned Posts</Link>
-                    </li>
-
-                    <li>
-                        <Link to="/client/review">Review Posts</Link>
-                    </li>
-
-                    <li>
-                        <Link to="/client/review/request-changes">
-                            Request Changes
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link to="/client/review/history">
-                            Approval History
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link to="/client/feedback">Give Feedback</Link>
-                    </li>
-
-                    <li>
-                        <Link to="/client/calendar">Post Calendar</Link>
-                    </li>
-
-                    <li>
-                        <Link to="/client/calendar/scheduled">
-                            Scheduled Posts
-                        </Link>
-                    </li>
-                </ul>
-            </nav>
-
-            <hr />
-
-            <main>
-                <Outlet />
-            </main>
+            <header className="role-brand-header"><BrandLogo /><span>Client workspace</span></header>
+            <WorkspaceNavigation items={navigation} label="Client" />
+            <main><Outlet /></main>
         </div>
     );
 }

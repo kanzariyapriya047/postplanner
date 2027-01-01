@@ -1,3 +1,4 @@
+
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
@@ -6,7 +7,6 @@ const protect = async (req, res, next) => {
     try {
         let token;
 
-        // Check Authorization Header
         if (
             req.headers.authorization &&
             req.headers.authorization.startsWith("Bearer ")
@@ -23,8 +23,11 @@ const protect = async (req, res, next) => {
         // Verify Token
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        // Find Logged-in User
-        const user = await User.findById(decoded.id).select("-password");
+        // Find user using string ID or ObjectId
+        const user = await User.collection.findOne(
+            { _id: decoded.id },
+            { projection: { password: 0 } }
+        );
 
         if (!user) {
             return res.status(401).json({
@@ -37,6 +40,8 @@ const protect = async (req, res, next) => {
         next();
 
     } catch (error) {
+        console.log("AUTH ERROR:", error.message);
+
         return res.status(401).json({
             message: "Invalid or Expired Token"
         });

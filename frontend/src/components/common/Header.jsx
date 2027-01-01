@@ -1,6 +1,7 @@
 import { useContext } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
+import BrandLogo from "./BrandLogo";
 
 const Header = () => {
     const { user, logout } = useContext(AuthContext);
@@ -13,11 +14,7 @@ const Header = () => {
 
     return (
         <header className="app-header">
-            <div className="header-logo">
-                <Link to="/">
-                    <h2>PostPlanner</h2>
-                </Link>
-            </div>
+            <div className="header-logo"><BrandLogo /></div>
 
             <div className="header-right">
                 {user && (
