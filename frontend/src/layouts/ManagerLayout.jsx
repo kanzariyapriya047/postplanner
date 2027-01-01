@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
 import BrandLogo from "../components/common/BrandLogo";
-import WorkspaceNavigation from "../components/common/WorkspaceNavigation";
+import WorkspaceSidebar from "../components/common/WorkspaceSidebar";
 
 const navigation = [
     { label: "Dashboard", to: "/manager/dashboard" },
@@ -24,8 +24,10 @@ function ManagerLayout() {
     return (
         <div>
             <header className="role-brand-header"><BrandLogo /><span>Manager workspace</span></header>
-            <WorkspaceNavigation items={navigation} label="Manager" />
-            <main><Outlet /></main>
+            <div className="workspace-shell">
+                <WorkspaceSidebar items={navigation} label="Manager" profileTo="/manager/profile" />
+                <div className="workspace-content"><main><Outlet /></main></div>
+            </div>
         </div>
     );
 }

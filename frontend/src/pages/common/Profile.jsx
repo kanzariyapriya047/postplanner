@@ -4,6 +4,7 @@ import { AuthContext } from "../../context/AuthContext";
 
 const Profile = () => {
     const { user } = useContext(AuthContext);
+    const rolePaths = { Admin: "/admin", Creator: "/creator", Manager: "/manager", Client: "/client" };
 
     if (!user) {
         return (
@@ -37,7 +38,7 @@ const Profile = () => {
                     </p>
                 </div>
 
-                <Link to="/change-password">
+                <Link to={`${rolePaths[user.role] || ""}/change-password`}>
                     Change Password
                 </Link>
             </div>

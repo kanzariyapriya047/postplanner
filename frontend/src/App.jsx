@@ -10,6 +10,8 @@ import ClientLayout from "./layouts/ClientLayout";
 import Home from "./pages/common/Home";
 import Login from "./pages/common/Login";
 import Registration from "./pages/common/Registration";
+import Profile from "./pages/common/Profile";
+import ChangePassword from "./pages/common/ChangePassword";
 
 // Admin Pages
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -104,6 +106,8 @@ function App() {
                     <Route path="publishing/history" element={<AdminPublishingHistory />} />
                     <Route path="activity-logs" element={<ActivityLogs />} />
                     <Route path="settings" element={<SystemSettings />} />
+                    <Route path="profile" element={<Profile />} />
+                    <Route path="change-password" element={<ChangePassword />} />
                 </Route>
 
                 {/* Creator */}
@@ -120,6 +124,8 @@ function App() {
                     <Route path="approvals/status" element={<PostStatus />} />
                     <Route path="approvals/feedback" element={<ViewFeedback />} />
                     <Route path="calendar" element={<CreatorPostCalendar />} />
+                    <Route path="profile" element={<Profile />} />
+                    <Route path="change-password" element={<ChangePassword />} />
                 </Route>
 
                 {/* Manager */}
@@ -140,6 +146,8 @@ function App() {
                     <Route path="calendar" element={<ManagerCalendar />} />
                     <Route path="assignments" element={<ManageAssignments />} />
                     <Route path="team" element={<TeamActivities />} />
+                    <Route path="profile" element={<Profile />} />
+                    <Route path="change-password" element={<ChangePassword />} />
                 </Route>
 
                 {/* Client */}
@@ -153,6 +161,8 @@ function App() {
                     <Route path="feedback" element={<GiveFeedback />} />
                     <Route path="calendar" element={<ClientPostCalendar />} />
                     <Route path="calendar/scheduled" element={<ClientScheduledPosts />} />
+                    <Route path="profile" element={<Profile />} />
+                    <Route path="change-password" element={<ChangePassword />} />
                 </Route>
             </Routes>
         </BrowserRouter>

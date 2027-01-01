@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
 import BrandLogo from "../components/common/BrandLogo";
-import WorkspaceNavigation from "../components/common/WorkspaceNavigation";
+import WorkspaceSidebar from "../components/common/WorkspaceSidebar";
 
 const navigation = [
     { label: "Dashboard", to: "/creator/dashboard" },
@@ -19,8 +19,10 @@ function CreatorLayout() {
     return (
         <div>
             <header className="role-brand-header"><BrandLogo /><span>Creator workspace</span></header>
-            <WorkspaceNavigation items={navigation} label="Creator" />
-            <main><Outlet /></main>
+            <div className="workspace-shell">
+                <WorkspaceSidebar items={navigation} label="Creator" profileTo="/creator/profile" />
+                <div className="workspace-content"><main><Outlet /></main></div>
+            </div>
         </div>
     );
 }

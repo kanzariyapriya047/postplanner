@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { API_BASE_URL } from "../../utils/constants";
+import { AuthContext } from "../../context/AuthContext";
 
 const ChangePassword = () => {
     const navigate = useNavigate();
+    const { user } = useContext(AuthContext);
+    const rolePaths = { Admin: "/admin", Creator: "/creator", Manager: "/manager", Client: "/client" };
+    const profilePath = `${rolePaths[user?.role] || ""}/profile`;
 
     const [formData, setFormData] = useState({
         currentPassword: "",
@@ -62,7 +66,7 @@ const ChangePassword = () => {
             });
 
             setTimeout(() => {
-                navigate("/profile");
+                navigate(profilePath);
             }, 1500);
 
         } catch (err) {
@@ -128,7 +132,7 @@ const ChangePassword = () => {
                 )}
 
                 <p>
-                    <Link to="/profile">Back to Profile</Link>
+                    <Link to={profilePath}>Back to Profile</Link>
                 </p>
             </div>
         </div>
