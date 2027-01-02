@@ -37,7 +37,8 @@ const registerUserService = async (userData) => {
 // Login User Service
 const loginUserService = async (email, password) => {
     // Find User
-    const user = await User.findOne({ email });
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    const user = await User.findOne({ email: normalizedEmail });
     console.log("User Found:", user);
     console.log("User ID:", user ? user._id : "No User");
 
@@ -56,7 +57,7 @@ const loginUserService = async (email, password) => {
     // Generate JWT Token
     const token = jwt.sign(
         {
-            id: user._id,
+            id: String(user._id),
             role: user.role
         },
         process.env.JWT_SECRET,

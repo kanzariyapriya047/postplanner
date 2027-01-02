@@ -4,6 +4,7 @@ const {
 } = require("../services/authService");
 
 const User = require("../models/User");
+const bcrypt = require("bcryptjs");
 
 // User Registration
 const registerUser = async (req, res) => {
@@ -13,7 +14,8 @@ const registerUser = async (req, res) => {
         res.status(201).json({
             message: "Registration Successful",
             data: {
-                id: user._id,
+                id: String(user._id),
+                userId: String(user._id),
                 name: user.name,
                 email: user.email,
                 role: user.role
@@ -47,16 +49,22 @@ const loginUser = async (req, res) => {
             message: "Login Successful",
             token,
             data: {
-                id: user._id,
+                id: String(user._id),
+                userId: String(user._id),
                 name: user.name,
                 email: user.email,
-                role: user.role
+                role: user.role,
+                mobileNumber: user.mobileNumber,
+                status: user.status,
+                profileImage: user.profileImage,
+                createdDate: user.createdDate
             }
         });
 
     } catch (error) {
-        res.status(401).json({
-            message: error.message
+        const invalidCredentials = error.message === "Invalid Email or Password";
+        res.status(invalidCredentials ? 401 : 500).json({
+            message: error.message || "Unable to log in."
         });
     }
 };
@@ -87,9 +95,47 @@ const getProfile = async (req, res) => {
     }
 };
 
+
+// Change Password
+const changePassword = async (req, res) => {
+    try {
+        const { currentPassword, newPassword } = req.body;
+        if (!currentPassword || !newPassword) {
+            return res.status(400).json({ message: "Current and new passwords are required." });
+        }
+        if (newPassword.length < 6) {
+            return res.status(400).json({ message: "New password must be at least 6 characters." });
+        }
+
+        const user = await User.collection.findOne({ _id: req.user._id });
+        if (!user) {
+            return res.status(404).json({ message: "User Not Found" });
+        }
+
+        const currentPasswordMatches = await bcrypt.compare(currentPassword, user.password);
+        if (!currentPasswordMatches) {
+            return res.status(400).json({ message: "Current password is incorrect." });
+        }
+
+        if (currentPassword === newPassword) {
+            return res.status(400).json({ message: "New password must be different from the current password." });
+        }
+
+        const hashedPassword = await bcrypt.hash(newPassword, 10);
+        await User.collection.updateOne(
+            { _id: req.user._id },
+            { $set: { password: hashedPassword } }
+        );
+
+        return res.status(200).json({ message: "Password changed successfully." });
+    } catch (error) {
+        return res.status(500).json({ message: error.message || "Unable to change password." });
+    }
+};
 // Export Functions
 module.exports = {
     registerUser,
     loginUser,
-    getProfile
+    getProfile,
+    changePassword
 };

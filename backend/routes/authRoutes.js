@@ -3,7 +3,8 @@ const express = require("express");
 const {
     registerUser,
     loginUser,
-    getProfile
+    getProfile,
+    changePassword
 } = require("../controllers/authController");
 
 const { protect } = require("../middleware/authMiddleware");
@@ -18,5 +19,8 @@ router.post("/login", loginUser);
 
 // Get Profile API
 router.get("/profile", protect, getProfile);
+
+// Change the signed-in user password
+router.put("/change-password", protect, changePassword);
 
 module.exports = router;

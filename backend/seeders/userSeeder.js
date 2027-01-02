@@ -8,7 +8,6 @@ const User = require("../models/User");
 
 const users = [
     {
-        _id: "USR001",
         name: "Rahul Patel",
         email: "rahul@gmail.com",
         password: "admin123",
@@ -19,7 +18,6 @@ const users = [
         createdDate: "2026-12-25"
     },
     {
-        _id: "USR002",
         name: "Priya Shah",
         email: "priya@gmail.com",
         password: "creator123",
@@ -30,7 +28,6 @@ const users = [
         createdDate: "2026-12-25"
     },
     {
-        _id: "USR003",
         name: "Amit Mehta",
         email: "amit@gmail.com",
         password: "manager123",
@@ -41,7 +38,6 @@ const users = [
         createdDate: "2026-12-25"
     },
     {
-        _id: "USR004",
         name: "Neha Joshi",
         email: "neha@gmail.com",
         password: "client123",
@@ -66,9 +62,9 @@ const importData = async () => {
         );
 
         // Insert or update users
-        const operations = hashedUsers.map((user) => ({
+        const operations = hashedUsers.map(({ _id, ...user }) => ({
             updateOne: {
-                filter: { _id: user._id },
+                filter: { email: user.email },
                 update: { $set: user },
                 upsert: true
             }
