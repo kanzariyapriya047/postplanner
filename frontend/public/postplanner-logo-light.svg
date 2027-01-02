@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" role="img" aria-label="PostPlanner. Plan. Create. Publish.">
+  <rect x="1" y="1" width="318" height="98" rx="7" fill="#fff"/>
+  <path d="M24 51 83 25c5-2 9 0 7 6L72 76c-2 5-6 5-9 1L49 57 32 66c-4 2-7 0-8-4z" fill="#4f91ef"/>
+  <path d="m49 57 40-32-27 42-4 14z" fill="#2568d9"/>
+  <path d="m25 54 24 3 13 20-4-14z" fill="#b9d9ff"/>
+  <text x="103" y="53" fill="#111827" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="-1.4">PostPlanner</text>
+  <text x="105" y="76" fill="#4b5568" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="500" letter-spacing=".1">Plan &#183; Create &#183; Publish</text>
+</svg>

@@ -2,11 +2,11 @@ import { Link } from "react-router-dom";
 import "../../App.css";
 import "./BrandLogo.css";
 
-function BrandLogo({ className = "" }) {
+function BrandLogo({ className = "", variant = "light" }) {
+    const logoPath = variant === "sidebar" ? "/postplanner-logo.svg" : "/postplanner-logo-light.svg";
     return (
-        <Link className={`home-brand ${className}`.trim()} to="/" aria-label="PostPlanner home">
-            <span className="home-brand-mark" aria-hidden="true">p</span>
-            <span>PostPlanner<span className="home-brand-dot">.</span></span>
+        <Link className={"home-brand " + className} to="/" aria-label="PostPlanner home">
+            <img className="home-brand-image" src={logoPath} alt="PostPlanner - Plan, Create, Publish" />
         </Link>
     );
 }

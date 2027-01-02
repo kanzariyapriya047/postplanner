@@ -6,7 +6,7 @@ import { AuthContext } from "../../context/AuthContext";
 
 const ChangePassword = () => {
     const navigate = useNavigate();
-    const { user } = useContext(AuthContext);
+    const { user, token, logout } = useContext(AuthContext);
     const rolePaths = { Admin: "/admin", Creator: "/creator", Manager: "/manager", Client: "/client" };
     const profilePath = `${rolePaths[user?.role] || ""}/profile`;
 
@@ -40,7 +40,11 @@ const ChangePassword = () => {
         }
 
         try {
-            const token = localStorage.getItem("token");
+            if (!token) {
+                logout();
+                navigate("/login");
+                return;
+            }
 
             const response = await axios.put(
                 `${API_BASE_URL}/auth/change-password`,
@@ -55,9 +59,7 @@ const ChangePassword = () => {
                 }
             );
 
-            setMessage(
-                response.data.message || "Password changed successfully."
-            );
+            setMessage(response.data.message || "Password changed successfully.");
 
             setFormData({
                 currentPassword: "",
@@ -65,15 +67,15 @@ const ChangePassword = () => {
                 confirmPassword: ""
             });
 
-            setTimeout(() => {
-                navigate(profilePath);
-            }, 1500);
+            setTimeout(() => navigate(profilePath, { replace: true, state: { passwordChanged: true } }), 1000);
 
         } catch (err) {
-            setError(
-                err.response?.data?.message ||
-                "Unable to change password."
-            );
+            if (err.response?.status === 401) {
+                logout();
+                navigate("/login");
+                return;
+            }
+            setError(err.response?.data?.message || "Unable to change password.");
         }
     };
 

@@ -15,3 +15,6 @@
 @media(max-width:700px){.workspace-header-account{gap:8px}.workspace-profile-menu>summary{gap:0}.workspace-profile-chevron{width:12px}}
 
 .role-brand-header{position:relative;z-index:50}.workspace-profile-popover{z-index:60}
+
+.home-brand-image{display:block;width:160px;height:50px;object-fit:contain}.workspace-sidebar-brand .home-brand-image{width:150px;height:47px}.home-footer .home-brand-image{width:142px;height:44px}
+@media(max-width:560px){.home-brand-image{width:132px;height:42px}.workspace-sidebar-brand .home-brand-image{width:135px;height:42px}}

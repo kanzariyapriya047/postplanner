@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { useContext } from "react";
+import { AuthContext } from "./context/AuthContext";
 
 // Layouts
 import AdminLayout from "./layouts/AdminLayout";
@@ -76,6 +78,22 @@ import GiveFeedback from "./pages/client/feedbackManagement/GiveFeedback";
 import ClientPostCalendar from "./pages/client/calendarManagement/PostCalendar";
 import ClientScheduledPosts from "./pages/client/calendarManagement/ScheduledPosts";
 
+const roleDashboardPaths = {
+    Admin: "/admin/dashboard",
+    Manager: "/manager/dashboard",
+    Creator: "/creator/dashboard",
+    Client: "/client/dashboard",
+};
+
+function ProtectedRoute({ children, role }) {
+    const { user, token } = useContext(AuthContext);
+    if (!user || !token) return <Navigate to="/login" replace />;
+    if (user.role !== role) {
+        return <Navigate to={roleDashboardPaths[user.role] || "/login"} replace />;
+    }
+    return children;
+}
+
 function App() {
     return (
         <BrowserRouter>
@@ -87,7 +105,7 @@ function App() {
                 <Route path="/register" element={<Registration />} />
 
                 {/* Admin */}
-                <Route path="/admin" element={<AdminLayout />}>
+                <Route path="/admin" element={<ProtectedRoute role="Admin"><AdminLayout /></ProtectedRoute>}>
                     <Route path="dashboard" element={<AdminDashboard />} />
                     <Route path="users" element={<UserList />} />
                     <Route path="users/add" element={<AddUser />} />
@@ -111,7 +129,7 @@ function App() {
                 </Route>
 
                 {/* Creator */}
-                <Route path="/creator" element={<CreatorLayout />}>
+                <Route path="/creator" element={<ProtectedRoute role="Creator"><CreatorLayout /></ProtectedRoute>}>
                     <Route path="dashboard" element={<CreatorDashboard />} />
                     <Route path="posts" element={<MyPosts />} />
                     <Route path="posts/create" element={<CreatePost />} />
@@ -129,7 +147,7 @@ function App() {
                 </Route>
 
                 {/* Manager */}
-                <Route path="/manager" element={<ManagerLayout />}>
+                <Route path="/manager" element={<ProtectedRoute role="Manager"><ManagerLayout /></ProtectedRoute>}>
                     <Route path="dashboard" element={<ManagerDashboard />} />
                     <Route path="posts" element={<PendingPosts />} />
                     <Route path="posts/view/:id" element={<ViewManagerPostDetails />} />
@@ -151,7 +169,7 @@ function App() {
                 </Route>
 
                 {/* Client */}
-                <Route path="/client" element={<ClientLayout />}>
+                <Route path="/client" element={<ProtectedRoute role="Client"><ClientLayout /></ProtectedRoute>}>
                     <Route path="dashboard" element={<ClientDashboard />} />
                     <Route path="posts" element={<MyAssignedPosts />} />
                     <Route path="posts/view/:id" element={<ViewClientPostDetails />} />

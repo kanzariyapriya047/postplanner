@@ -1,102 +1,62 @@
-import { useContext, useEffect, useState } from "react";
-import axios from "axios";
-import { Link } from "react-router-dom";
+import { useContext, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
-import { API_BASE_URL } from "../../utils/constants";
+import UiIcon from "../../components/common/UiIcon";
 
 const rolePaths = { Admin: "/admin", Creator: "/creator", Manager: "/manager", Client: "/client" };
+const roleTools = {
+    Admin: "users, clients, channels, and publishing",
+    Creator: "posts, media, and approval submissions",
+    Manager: "reviews, team assignments, and publishing",
+    Client: "assigned posts, reviews, feedback, and calendar"
+};
 
-const Profile = () => {
-    const { user, token, logout } = useContext(AuthContext);
-    const [profile, setProfile] = useState(user);
-    const [imageFailed, setImageFailed] = useState(false);
-
-    useEffect(() => {
-        setProfile(user);
-        if (!user || !token) return;
-
-        let isCurrent = true;
-        const fetchProfile = async () => {
-            try {
-                const response = await axios.get(`${API_BASE_URL}/auth/profile`, {
-                    headers: { Authorization: `Bearer ${token}` }
-                });
-                if (isCurrent) setProfile(response.data.data || response.data);
-            } catch (error) {
-                if (isCurrent && error.response?.status === 401) logout();
-            }
-        };
-
-        fetchProfile();
-        return () => { isCurrent = false; };
-    }, [user, token, logout]);
-
-    if (!profile) {
-        return (
-            <div className="container">
-                <section className="profile-empty card">
-                    <span className="profile-eyebrow">ACCOUNT</span>
-                    <h1>Sign in to view your profile</h1>
-                    <p>Your account details will be available here after you log in.</p>
-                    <Link className="profile-action" to="/login">Go to login <span aria-hidden="true">&rarr;</span></Link>
-                </section>
-            </div>
-        );
+function getTokenUserId(token) {
+    if (!token) return "";
+    try {
+        const encodedPayload = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+        const payload = JSON.parse(window.atob(encodedPayload));
+        return payload.id || payload._id || payload.userId || payload.sub || "";
+    } catch {
+        return "";
     }
+}
+function Profile() {
+    const { user, token, logout } = useContext(AuthContext);
+    const navigate = useNavigate();
+    const location = useLocation();
+    const profile = user;
+    const [imageFailed, setImageFailed] = useState(false);
+    const handleLogout = () => { logout(); navigate("/login"); };
+
+    if (!profile) return <section className="profile-empty card"><span className="profile-eyebrow">ACCOUNT</span><h1>Sign in to view your profile</h1><p>Your account details will be available here after you log in.</p><Link className="profile-action" to="/login">Go to login </Link></section>;
 
     const displayName = profile.name || "Workspace member";
-    const initials = displayName.trim().split(/\s+/).slice(0, 2).map((part) => part.charAt(0)).join("").toUpperCase();
-    const profilePath = `${rolePaths[profile.role] || ""}/change-password`;
-    const userId = profile._id || profile.id || profile.userId || "Not available";
-    const apiOrigin = API_BASE_URL.replace(/\/api\/?$/, "");
-    const imageUrl = profile.profileImage
-        ? (/^https?:\/\//i.test(profile.profileImage)
-            ? profile.profileImage
-            : new URL(profile.profileImage.replace(/^\/+/, ""), `${apiOrigin}/`).toString())
-        : "";
+    const userId = profile._id || profile.id || profile.userId || getTokenUserId(token) || "Not available";
+    const imageUrl = profile.profileImage && (profile.profileImage.startsWith("http://") || profile.profileImage.startsWith("https://")) ? profile.profileImage : "";
     const createdDate = profile.createdDate
         ? new Date(profile.createdDate).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })
         : "Not available";
+    const rolePath = rolePaths[profile.role] || "";
 
-    return (
-        <main className="profile-page">
-            <header className="profile-page-heading">
-                <span className="profile-eyebrow">ACCOUNT SETTINGS</span>
-                <h1>My profile</h1>
-                <p>View your account information and manage your sign-in details.</p>
-            </header>
-
-            <section className="profile-card" aria-label="Profile information">
-                <div className="profile-hero">
-                    {imageUrl && !imageFailed
-                        ? <img className="profile-avatar profile-avatar-image" src={imageUrl} alt={`${displayName} profile`} onError={() => setImageFailed(true)} />
-                        : <span className="profile-avatar" aria-hidden="true">{initials || "U"}</span>}
-                    <div className="profile-identity">
-                        <span className="profile-eyebrow">WORKSPACE MEMBER</span>
-                        <h2>{displayName}</h2>
-                        <p>{profile.email || "Email not provided"}</p>
-                    </div>
-                    <span className={`profile-status-badge ${profile.status === "Active" ? "is-active" : ""}`}>{profile.status || "Status unavailable"}</span>
-                </div>
-
-                <div className="profile-details">
-                    <div className="profile-detail-item"><span>User ID</span><strong>{userId}</strong></div>
-                    <div className="profile-detail-item"><span>Name</span><strong>{displayName}</strong></div>
-                    <div className="profile-detail-item"><span>Email</span><strong>{profile.email || "Not provided"}</strong></div>
-                    <div className="profile-detail-item"><span>Mobile number</span><strong>{profile.mobileNumber || "Not provided"}</strong></div>
-                    <div className="profile-detail-item"><span>Role</span><strong>{profile.role || "Not assigned"}</strong></div>
-                    <div className="profile-detail-item"><span>Status</span><strong>{profile.status || "Not available"}</strong></div>
-                    <div className="profile-detail-item"><span>Created date</span><strong>{createdDate}</strong></div>
-                    <div className="profile-detail-item"><span>Profile image</span><strong>{profile.profileImage ? "Image added" : "No image added"}</strong></div>
-                </div>
-
-                <footer className="profile-card-footer">
-                    <div><strong>Keep your account secure</strong><span>Update your password regularly to protect your workspace.</span></div>
-                    <Link className="profile-action" to={profilePath}>Change password <span aria-hidden="true">&rarr;</span></Link>
-                </footer>
-            </section>
-        </main>
-    );
-};
-
+    return <main className="profile-page">
+        <header className="profile-page-heading"><div className="profile-heading-icon"><UiIcon name="user" size={17} /></div><div><span className="profile-eyebrow">ACCOUNT</span><h1>User Profile</h1><p><Link to={rolePath + "/dashboard"}>Dashboard</Link><span aria-hidden="true"> / </span>Profile</p></div></header>
+        {location.state?.passwordChanged && <p className="profile-password-confirmation" role="status">Password changed. Use your new password the next time you log in.</p>}
+        <div className="profile-layout">
+            <aside className="profile-identity-card">
+                <div className="profile-portrait">{imageUrl && !imageFailed ? <img src={imageUrl} alt={displayName + " profile"} onError={() => setImageFailed(true)} /> : <img src="/default-avatar.svg" alt={displayName + " profile"} />}</div>
+                <h2>{displayName}</h2><div className="profile-user-id"><UiIcon name="user" size={12} /><span>User ID</span><strong>{userId}</strong></div>
+                <span className="profile-role-pill">{profile.role || "Workspace member"}</span>
+                <span className={"profile-status-pill" + (profile.status === "Active" ? " is-active" : "")}><i />{profile.status || "Status unavailable"}</span>
+                <div className="profile-contact-list"><div><span className="profile-contact-icon"><UiIcon name="email" size={14} /></span><span>{profile.email || "Email not provided"}</span></div><div><span className="profile-contact-icon"><UiIcon name="phone" size={14} /></span><span>{profile.mobileNumber || "Mobile number not provided"}</span></div></div>
+                <dl className="profile-identity-meta"><div><dt>User ID</dt><dd>{userId}</dd></div><div><dt>Registration date</dt><dd>{createdDate}</dd></div><div><dt>Account status</dt><dd>{profile.status || "Not available"}</dd></div></dl>
+            </aside>
+            <div className="profile-information">
+                <section className="profile-info-panel"><header><span className="profile-panel-icon"><UiIcon name="personal information" size={13} /></span><h2>Personal Information</h2></header><dl className="profile-info-list"><div><dt>Full name</dt><dd>{displayName}</dd></div><div><dt>Email address</dt><dd>{profile.email || "Not provided"}</dd></div><div><dt>Mobile number</dt><dd>{profile.mobileNumber || "Not provided"}</dd></div></dl></section>
+                <section className="profile-info-panel"><header><span className="profile-panel-icon"><UiIcon name="account information" size={13} /></span><h2>Account Information</h2></header><dl className="profile-info-list"><div><dt>Role</dt><dd><span className="profile-role-pill">{profile.role || "Not assigned"}</span></dd></div><div><dt>Account status</dt><dd><span className={"profile-status-pill" + (profile.status === "Active" ? " is-active" : "")}><i />{profile.status || "Status unavailable"}</span></dd></div><div><dt>Registration date</dt><dd>{createdDate}</dd></div><div><dt>User ID</dt><dd>{userId}</dd></div></dl></section>
+                <section className="profile-info-panel profile-role-panel"><header><span className="profile-panel-icon is-purple"><UiIcon name="workspace access" size={13} /></span><h2>Workspace Access</h2></header><p>Your {profile.role || "workspace"} account can access {roleTools[profile.role] || "the tools assigned to your role"}.</p><div className="profile-actions"><Link className="profile-action" to={rolePath + "/change-password"}>Change password</Link><button className="profile-logout-action" type="button" onClick={handleLogout}><UiIcon name="logout" size={14} />Log out</button></div></section>
+            </div>
+        </div>
+    </main>;
+}
 export default Profile;
