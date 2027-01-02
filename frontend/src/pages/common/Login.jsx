@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 import BrandLogo from "../../components/common/BrandLogo";
 import "../../App.css";
@@ -8,6 +8,9 @@ import "./Login.css";
 function Login() {
     const { login } = useContext(AuthContext);
     const navigate = useNavigate();
+    const location = useLocation();
+    const passwordChanged = Boolean(location.state?.passwordChanged);
+    const sessionExpired = Boolean(location.state?.sessionExpired);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -53,7 +56,7 @@ function Login() {
 
                 <section className="login-form-side" aria-labelledby="login-form-title">
                     <div className="login-card">
-                        <div className="login-card-heading"><span className="login-card-symbol">p</span><p className="login-form-kicker">WELCOME BACK</p><h2 id="login-form-title">Log in to your account</h2><p>Enter your details to get back to work.</p></div>
+                    <div className="login-card-heading"><span className="login-card-symbol">p</span><p className="login-form-kicker">WELCOME BACK</p><h2 id="login-form-title">Log in to your account</h2><p>{passwordChanged ? "Password updated. Log in with your new password." : sessionExpired ? "Your session expired. Log in again to continue." : "Enter your details to get back to work."}</p></div>
                         <form className="login-form" onSubmit={handleLogin}>
                             <div className="login-field"><label htmlFor="login-email">Email address</label><input id="login-email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@company.com" required /></div>
                             <div className="login-field"><label htmlFor="login-password">Password</label><input id="login-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" required /></div>

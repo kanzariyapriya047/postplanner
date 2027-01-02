@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function ScheduledPosts() {
     const [posts, setPosts] = useState([]);
@@ -45,7 +46,8 @@ function ScheduledPosts() {
             {posts.length === 0 && !error ? (
                 <p>No scheduled posts found.</p>
             ) : (
-                <table border="1" cellPadding="10">
+                <ManagementTableTools records={posts}>{(visibleRows) => (
+<table border="1" cellPadding="10">
                     <thead>
                         <tr>
                             <th>Post Title</th>
@@ -57,7 +59,7 @@ function ScheduledPosts() {
                     </thead>
 
                     <tbody>
-                        {posts.map((item) => (
+                        {visibleRows.map((item) => (
                             <tr key={item._id}>
                                 <td>
                                     {item.postId?.postTitle || "Not available"}
@@ -79,7 +81,10 @@ function ScheduledPosts() {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                
+</table>
+                
+)}</ManagementTableTools>
             )}
         </div>
     );

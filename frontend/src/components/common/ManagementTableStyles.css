@@ -1,0 +1,121 @@
+.workspace-content main > div > h2,
+.workspace-content main > section > h2 {
+    margin: 0 0 18px;
+    color: #16264b;
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: -.025em;
+}
+
+.management-page { min-width: 0; }
+.management-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 0 0 20px; }
+.management-heading h1 { margin: 3px 0 5px; color: #16264b; font-size: clamp(21px, 2vw, 27px); font-weight: 760; }
+.management-heading p { margin: 0; color: #73809a; font-size: 12px; }
+.management-eyebrow { color: #3d70d6; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.management-primary-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 14px; border: 1px solid #165ce0; border-radius: 8px; background: #1762e8; box-shadow: 0 4px 10px #1762e82c; color: #fff; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.management-primary-action:hover { background: #0c50ce; color: #fff; }
+.management-primary-action span { font-size: 18px; font-weight: 400; line-height: 1; }
+.management-error { margin: 0 0 14px; padding: 10px 13px; border: 1px solid #f2cccc; border-radius: 8px; background: #fff7f7; color: #a6343a; font-size: 12px; }
+
+.workspace-content table {
+    width: 100%;
+    max-width: 100%;
+    margin: 14px 0 20px;
+    border: 1px solid #dfe6f3;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 5px 18px #1c376b0c;
+    color: #34425f;
+    font-size: 11px;
+}
+.workspace-content table th {
+    padding: 11px 14px;
+    border: 0;
+    border-bottom: 1px solid #dce5f5;
+    background: linear-gradient(180deg, #edf3ff, #e7eeff);
+    color: #182851;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.workspace-content table td {
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 1px solid #edf1f7;
+    color: #46536d;
+    font-size: 11px;
+    vertical-align: middle;
+}
+.workspace-content table tbody tr { transition: background .15s ease; }
+.workspace-content table tbody tr:hover { background: #f7f9ff; }
+.workspace-content table tbody tr:last-child td { border-bottom: 0; }
+.management-table-wrap { width: 100%; overflow-x: auto; border: 1px solid #dfe6f3; border-radius: 11px; background: #fff; box-shadow: 0 5px 18px #1c376b0c; }
+.workspace-content .management-table-wrap table { min-width: 720px; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+.workspace-content .management-table-wrap table th { background: linear-gradient(180deg, #edf3ff, #e7eeff); }
+.management-user-cell { display: flex; align-items: center; gap: 9px; min-width: 145px; color: #243452; }
+.management-user-cell strong { font-size: 11px; font-weight: 700; white-space: nowrap; }
+.management-avatar { position: relative; width: 27px; height: 27px; flex: 0 0 27px; display: grid; place-items: center; overflow: hidden; border: 1px solid #d7e1f2; border-radius: 50%; background: #e7efff; color: #2356b4; }
+.management-avatar.role-admin { border-color: #c8d8ff; background: #eaf0ff; color: #2456c4; }
+.management-avatar.role-creator { border-color: #e2d0ff; background: #f4ebff; color: #7844be; }
+.management-avatar.role-manager { border-color: #ffd8bb; background: #fff0e5; color: #c25619; }
+.management-avatar.role-client { border-color: #c9ecd4; background: #eaf8ee; color: #278447; }
+.management-role-icon { width: 14px; height: 14px; }
+.management-avatar img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+.management-email-cell { color: #4b5873 !important; }
+.management-date-cell { color: #66738c !important; white-space: nowrap; }
+.management-role-badge, .management-status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid transparent; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.management-role-badge i, .management-status-badge i { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: currentColor; }
+.management-role-badge.role-admin { border-color: #c8d8ff; background: #eaf0ff; color: #2456c4; }
+.management-role-badge.role-creator { border-color: #e2d0ff; background: #f4ebff; color: #7844be; }
+.management-role-badge.role-manager { border-color: #ffd8bb; background: #fff0e5; color: #c25619; }
+.management-role-badge.role-client { border-color: #c9ecd4; background: #eaf8ee; color: #278447; }
+.management-role-badge.role-member { border-color: #dce3ee; background: #f4f6fa; color: #56647b; }
+.management-status-badge.is-active { border-color: #c7ecd2; background: #e8f8ed; color: #16823c; }
+.management-status-badge.is-inactive { border-color: #f4c9ce; background: #ffeaed; color: #c02d3e; }
+.management-status-badge.status-scheduled { border-color: #c8dcff; background: #edf4ff; color: #2763c5; }
+.management-status-badge.status-published, .management-status-badge.status-approved { border-color: #c7ecd2; background: #e8f8ed; color: #16823c; }
+.management-status-badge.status-failed, .management-status-badge.status-rejected { border-color: #f4c9ce; background: #ffeaed; color: #c02d3e; }
+.management-status-badge.status-pending-approval { border-color: #f7dfb1; background: #fff6e5; color: #a4660a; }
+.management-row-actions { display: flex; align-items: center; gap: 6px; }
+.management-icon-button { width: 25px; height: 25px; min-height: 25px; display: inline-grid; place-items: center; padding: 0; border: 0; border-radius: 5px; color: #fff; cursor: pointer; }
+.management-icon-button svg { width: 13px; height: 13px; }
+.management-icon-button.is-view, .management-icon-button.is-edit { background: #1764e9; }
+.management-icon-button.is-view:hover, .management-icon-button.is-edit:hover { background: #0c50c7; color: #fff; }
+.management-icon-button.is-delete { background: #e54855; }
+.management-icon-button.is-delete:hover { background: #c93644; }
+.management-icon-button:disabled { opacity: .45; cursor: not-allowed; }
+.management-empty { height: 70px; color: #78849a !important; text-align: center; }
+
+.table-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 9px; margin: 0 0 12px; }
+.table-stat-card { min-height: 55px; display: flex; align-items: center; gap: 10px; padding: 8px 11px; border: 1px solid #dce5f5; border-radius: 9px; background: linear-gradient(145deg, #fff, #f7f9ff); box-shadow: 0 3px 10px #1b376b09; }
+.table-stat-icon { width: 31px; height: 31px; flex: 0 0 31px; display: grid; place-items: center; border-radius: 8px; background: #eaf0ff; color: #2361dc; }
+.table-stat-copy { display: grid; min-width: 0; gap: 1px; }
+.table-stat-copy strong { color: #17264a; font-size: 18px; line-height: 1.05; font-weight: 800; }
+.table-stat-copy small { overflow: hidden; color: #63718b; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.table-stat-card.tone-green .table-stat-icon { background: #e7f8ed; color: #159447; }
+.table-stat-card.tone-red .table-stat-icon { background: #ffebee; color: #df344e; }
+.table-stat-card.tone-purple .table-stat-icon { background: #f1eaff; color: #7246c4; }
+.table-stat-card.tone-orange .table-stat-icon { background: #fff1e4; color: #c7661b; }
+.table-stat-card.tone-teal .table-stat-icon { background: #e4f8f6; color: #148c83; }
+.table-tools { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px; border: 1px solid #dfe6f3; border-radius: 10px; background: #fff; box-shadow: 0 3px 10px #1b376b08; }
+.table-search-field { position: relative; min-width: 180px; flex: 1 1 220px; }
+.table-search-field svg { position: absolute; top: 50%; left: 10px; width: 14px; height: 14px; transform: translateY(-50%); fill: none; stroke: #75839d; stroke-width: 1.8; stroke-linecap: round; }
+.table-search-field input, .table-tools select { width: 100%; min-width: 105px; height: 32px; min-height: 32px; margin: 0; padding: 0 10px; border: 1px solid #dce3ef; border-radius: 7px; background: #fbfcff; color: #34415b; font-size: 10px; }
+.table-search-field input { padding-left: 30px; }
+.table-search-field input::placeholder { color: #8290a7; }
+.table-tools select { flex: 0 1 145px; }
+.table-result-count { flex: 0 0 auto; padding: 0 5px; color: #75819a; font-size: 9px; white-space: nowrap; }
+
+@media (max-width: 700px) {
+    .management-heading { align-items: flex-start; flex-direction: column; }
+    .management-primary-action { min-height: 35px; }
+    .table-tools { align-items: stretch; flex-wrap: wrap; }
+    .table-search-field { flex-basis: 100%; }
+    .table-tools select { flex: 1 1 120px; }
+    .table-result-count { align-self: center; margin-left: auto; }
+    .workspace-content table:not(.user-management-table) { display: block; overflow-x: auto; white-space: nowrap; }
+    .workspace-content .management-table-wrap table { display: table; }
+}

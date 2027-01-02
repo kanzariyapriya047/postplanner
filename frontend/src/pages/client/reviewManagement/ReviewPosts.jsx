@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function ReviewPosts() {
     const [posts, setPosts] = useState([]);
@@ -45,7 +46,8 @@ function ReviewPosts() {
             {posts.length === 0 && !error ? (
                 <p>No posts are waiting for review.</p>
             ) : (
-                <table border="1" cellPadding="10">
+                <ManagementTableTools records={posts}>{(visibleRows) => (
+<table border="1" cellPadding="10">
                     <thead>
                         <tr>
                             <th>Post Title</th>
@@ -55,7 +57,7 @@ function ReviewPosts() {
                     </thead>
 
                     <tbody>
-                        {posts.map((post) => (
+                        {visibleRows.map((post) => (
                             <tr key={post._id}>
                                 <td>{post.postTitle}</td>
                                 <td>{post.caption}</td>
@@ -63,7 +65,10 @@ function ReviewPosts() {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                
+</table>
+                
+)}</ManagementTableTools>
             )}
         </div>
     );

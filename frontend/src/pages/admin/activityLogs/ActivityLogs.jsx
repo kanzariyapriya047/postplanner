@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function ActivityLogs() {
     const [logs, setLogs] = useState([]);
@@ -39,7 +40,18 @@ function ActivityLogs() {
 
             {error && <p>{error}</p>}
 
-            <table border="1" cellPadding="10">
+            <ManagementTableTools
+                records={logs}
+                searchKeys={["userId.name", "userName", "activityType", "description"]}
+                stats={[
+                    { label: "Total Events", value: logs.length, icon: "activity", tone: "blue" },
+                    { label: "Users Involved", value: new Set(logs.map((log) => log.userId?._id || log.userName || log.userId).filter(Boolean)).size, icon: "users", tone: "purple" },
+                    { label: "Event Types", value: new Set(logs.map((log) => log.activityType).filter(Boolean)).size, icon: "grid", tone: "teal" },
+                    { label: "Today", value: logs.filter((log) => { const date = new Date(log.activityDate); return !Number.isNaN(date.getTime()) && date.toDateString() === new Date().toDateString(); }).length, icon: "calendar", tone: "green" }
+                ]}
+                filters={[{ key: "activityType", label: "All Activity Types", options: [...new Set(logs.map((log) => log.activityType).filter(Boolean))].map((type) => ({ value: type, label: type })) }]}
+                sortOptions={[{ value: "newest", label: "Sort by: Newest First", key: "activityDate", direction: "desc" }, { value: "oldest", label: "Sort by: Oldest First", key: "activityDate", direction: "asc" }, { value: "user", label: "Sort by: User", key: "userId.name", direction: "asc" }]}
+            >{(visibleLogs) => <table className="management-table">
                 <thead>
                     <tr>
                         <th>User</th>
@@ -50,7 +62,7 @@ function ActivityLogs() {
                 </thead>
 
                 <tbody>
-                    {logs.map((log) => (
+                    {visibleLogs.map((log) => (
                         <tr key={log._id || log.id}>
                             <td>
                                 {log.userId?.name || log.userName || "N/A"}
@@ -64,12 +76,10 @@ function ActivityLogs() {
                             </td>
                         </tr>
                     ))}
+                    {visibleLogs.length === 0 && <tr><td className="management-empty" colSpan="4">No activity records match these search and filter settings.</td></tr>}
                 </tbody>
-            </table>
+            </table>}</ManagementTableTools>
 
-            {logs.length === 0 && !error && (
-                <p>No activity logs found.</p>
-            )}
         </div>
     );
 }

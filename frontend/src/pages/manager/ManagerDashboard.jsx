@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import { API_BASE_URL } from "../../utils/constants";
 import DashboardOverview from "../../components/common/DashboardOverview";
+import ManagementTableTools from "../../components/common/ManagementTableTools";
 
 function ManagerDashboard() {
     const [activities, setActivities] = useState([]);
@@ -73,10 +74,11 @@ function ManagerDashboard() {
                     : activityError ? <p className="manager-activity-error" role="alert">{activityError}</p>
                     : activities.length === 0 ? <p className="manager-activity-empty">No team activity to show yet.</p>
                     : <div className="manager-activity-table-wrap">
-                        <table className="manager-activity-table">
+                        <ManagementTableTools records={activities}>{(visibleRows) => (
+<table className="manager-activity-table">
                             <thead><tr><th>User name</th><th>Activity type</th><th>Description</th><th>Activity date</th></tr></thead>
                             <tbody>
-                                {activities.map((item) => (
+                                {visibleRows.map((item) => (
                                     <tr key={item._id}>
                                         <td><span className="manager-activity-user"><span className="manager-activity-avatar">{item.displayUserName?.trim()?.charAt(0)?.toUpperCase() || "T"}</span><strong>{item.displayUserName || "Team member"}</strong></span></td>
                                         <td><span className="manager-activity-type">{item.activityType || "Activity"}</span></td>
@@ -85,7 +87,10 @@ function ManagerDashboard() {
                                     </tr>
                                 ))}
                             </tbody>
-                        </table>
+                        
+</table>
+                        
+)}</ManagementTableTools>
                     </div>}
             </section>
         </>

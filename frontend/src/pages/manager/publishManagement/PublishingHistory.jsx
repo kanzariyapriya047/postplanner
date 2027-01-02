@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function PublishingHistory() {
     const [posts, setPosts] = useState([]);
@@ -39,7 +40,8 @@ function PublishingHistory() {
             {posts.length === 0 && !error ? (
                 <p>No publishing history found.</p>
             ) : (
-                <table border="1" cellPadding="10">
+                <ManagementTableTools records={posts}>{(visibleRows) => (
+<table border="1" cellPadding="10">
                     <thead>
                         <tr>
                             <th>Post Title</th>
@@ -51,7 +53,7 @@ function PublishingHistory() {
                     </thead>
 
                     <tbody>
-                        {posts.map((item) => (
+                        {visibleRows.map((item) => (
                             <tr key={item._id}>
                                 <td>
                                     {item.postId?.postTitle ||
@@ -81,7 +83,10 @@ function PublishingHistory() {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                
+</table>
+                
+)}</ManagementTableTools>
             )}
         </div>
     );

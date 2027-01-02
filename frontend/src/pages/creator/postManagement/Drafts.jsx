@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function Drafts() {
     const [posts, setPosts] = useState([]);
@@ -49,7 +50,8 @@ function Drafts() {
             {posts.length === 0 && !error ? (
                 <p>No draft posts found.</p>
             ) : (
-                <table border="1" cellPadding="10">
+                <ManagementTableTools records={posts}>{(visibleRows) => (
+<table border="1" cellPadding="10">
                     <thead>
                         <tr>
                             <th>Post Title</th>
@@ -60,7 +62,7 @@ function Drafts() {
                     </thead>
 
                     <tbody>
-                        {posts.map((post) => (
+                        {visibleRows.map((post) => (
                             <tr key={post._id}>
                                 <td>{post.postTitle}</td>
                                 <td>{post.caption}</td>
@@ -77,7 +79,10 @@ function Drafts() {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                
+</table>
+                
+)}</ManagementTableTools>
             )}
         </div>
     );

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function ApprovedPosts() {
     const [posts, setPosts] = useState([]);
@@ -45,7 +46,8 @@ function ApprovedPosts() {
             {posts.length === 0 && !error ? (
                 <p>No approved posts found.</p>
             ) : (
-                <table border="1" cellPadding="10">
+                <ManagementTableTools records={posts}>{(visibleRows) => (
+<table border="1" cellPadding="10">
                     <thead>
                         <tr>
                             <th>Post Title</th>
@@ -56,7 +58,7 @@ function ApprovedPosts() {
                     </thead>
 
                     <tbody>
-                        {posts.map((post) => (
+                        {visibleRows.map((post) => (
                             <tr key={post._id}>
                                 <td>{post.postTitle}</td>
                                 <td>{post.caption}</td>
@@ -65,7 +67,10 @@ function ApprovedPosts() {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                
+</table>
+                
+)}</ManagementTableTools>
             )}
         </div>
     );

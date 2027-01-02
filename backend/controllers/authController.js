@@ -122,10 +122,14 @@ const changePassword = async (req, res) => {
         }
 
         const hashedPassword = await bcrypt.hash(newPassword, 10);
-        await User.collection.updateOne(
+        const updateResult = await User.collection.updateOne(
             { _id: req.user._id },
             { $set: { password: hashedPassword } }
         );
+
+        if (updateResult.matchedCount !== 1) {
+            return res.status(404).json({ message: "User Not Found" });
+        }
 
         return res.status(200).json({ message: "Password changed successfully." });
     } catch (error) {

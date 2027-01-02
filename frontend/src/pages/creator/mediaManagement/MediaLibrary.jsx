@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function MediaLibrary() {
     const [media, setMedia] = useState([]);
@@ -42,7 +43,8 @@ function MediaLibrary() {
             {media.length === 0 && !error ? (
                 <p>No media files found.</p>
             ) : (
-                <table border="1" cellPadding="10">
+                <ManagementTableTools records={media}>{(visibleRows) => (
+<table border="1" cellPadding="10">
                     <thead>
                         <tr>
                             <th>File Name</th>
@@ -52,7 +54,7 @@ function MediaLibrary() {
                     </thead>
 
                     <tbody>
-                        {media.map((item) => (
+                        {visibleRows.map((item) => (
                             <tr key={item._id}>
                                 <td>{item.fileName}</td>
                                 <td>{item.fileType}</td>
@@ -64,7 +66,10 @@ function MediaLibrary() {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                
+</table>
+                
+)}</ManagementTableTools>
             )}
         </div>
     );

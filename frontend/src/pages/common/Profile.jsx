@@ -21,6 +21,12 @@ function getTokenUserId(token) {
         return "";
     }
 }
+function getValidUserId(...values) {
+    const value = values.find((candidate) => candidate !== undefined && candidate !== null && String(candidate).trim() !== "");
+    if (value === undefined) return "Not available";
+    const id = String(value).trim();
+    return id.toLowerCase() === "undefined" || id.toLowerCase() === "null" ? "Not available" : id;
+}
 function Profile() {
     const { user, token, logout } = useContext(AuthContext);
     const navigate = useNavigate();
@@ -32,7 +38,7 @@ function Profile() {
     if (!profile) return <section className="profile-empty card"><span className="profile-eyebrow">ACCOUNT</span><h1>Sign in to view your profile</h1><p>Your account details will be available here after you log in.</p><Link className="profile-action" to="/login">Go to login </Link></section>;
 
     const displayName = profile.name || "Workspace member";
-    const userId = profile._id || profile.id || profile.userId || getTokenUserId(token) || "Not available";
+    const userId = getValidUserId(profile._id, profile.id, profile.userId, getTokenUserId(token));
     const imageUrl = profile.profileImage && (profile.profileImage.startsWith("http://") || profile.profileImage.startsWith("https://")) ? profile.profileImage : "";
     const createdDate = profile.createdDate
         ? new Date(profile.createdDate).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })

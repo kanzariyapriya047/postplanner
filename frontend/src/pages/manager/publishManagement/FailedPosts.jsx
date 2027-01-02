@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function FailedPosts() {
     const [posts, setPosts] = useState([]);
@@ -47,7 +48,8 @@ function FailedPosts() {
             {posts.length === 0 && !error ? (
                 <p>No failed posts found.</p>
             ) : (
-                <table border="1" cellPadding="10">
+                <ManagementTableTools records={posts}>{(visibleRows) => (
+<table border="1" cellPadding="10">
                     <thead>
                         <tr>
                             <th>Post Title</th>
@@ -58,7 +60,7 @@ function FailedPosts() {
                     </thead>
 
                     <tbody>
-                        {posts.map((item) => (
+                        {visibleRows.map((item) => (
                             <tr key={item._id}>
                                 <td>
                                     {item.postId?.postTitle ||
@@ -82,7 +84,10 @@ function FailedPosts() {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                
+</table>
+                
+)}</ManagementTableTools>
             )}
         </div>
     );

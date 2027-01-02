@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function ScheduledPosts() {
     const [posts, setPosts] = useState([]);
@@ -47,7 +48,17 @@ function ScheduledPosts() {
 
             {error && <p>{error}</p>}
 
-            <table border="1" cellPadding="10">
+            <ManagementTableTools
+                records={posts}
+                searchKeys={["postTitle", "channelId.channelName", "postCategory"]}
+                stats={[
+                    { label: "Scheduled Posts", value: posts.length, icon: "clock", tone: "blue" },
+                    { label: "Upcoming", value: posts.filter((post) => post.scheduledDate && new Date(post.scheduledDate) >= new Date()).length, icon: "calendar", tone: "green" },
+                    { label: "Channels", value: new Set(posts.map((post) => post.channelId?.channelName).filter(Boolean)).size, icon: "share", tone: "purple" }
+                ]}
+                filters={[{ key: "channelId.channelName", label: "All Channels", options: [...new Set(posts.map((post) => post.channelId?.channelName).filter(Boolean))].map((name) => ({ value: name, label: name })) }]}
+                sortOptions={[{ value: "soonest", label: "Sort by: Soonest First", key: "scheduledDate", direction: "asc" }, { value: "latest", label: "Sort by: Latest First", key: "scheduledDate", direction: "desc" }, { value: "title", label: "Sort by: Post Title", key: "postTitle", direction: "asc" }]}
+            >{(visiblePosts) => <table className="management-table">
                 <thead>
                     <tr>
                         <th>Post Title</th>
@@ -58,7 +69,7 @@ function ScheduledPosts() {
                 </thead>
 
                 <tbody>
-                    {posts.map((post) => (
+                    {visiblePosts.map((post) => (
                         <tr key={post._id || post.id}>
                             <td>
                                 {post.postTitle || post.postId?.postTitle || "N/A"}
@@ -71,15 +82,13 @@ function ScheduledPosts() {
                                     ? new Date(post.scheduledDate).toLocaleDateString()
                                     : "N/A"}
                             </td>
-                            <td>{post.status || post.postStatus}</td>
+                            <td><span className="management-status-badge status-scheduled"><i aria-hidden="true" />{post.status || post.postStatus}</span></td>
                         </tr>
                     ))}
+                    {visiblePosts.length === 0 && <tr><td className="management-empty" colSpan="4">No scheduled posts match these search and filter settings.</td></tr>}
                 </tbody>
-            </table>
+            </table>}</ManagementTableTools>
 
-            {posts.length === 0 && !error && (
-                <p>No scheduled posts found.</p>
-            )}
         </div>
     );
 }

@@ -65,7 +65,9 @@ const importData = async () => {
         const operations = hashedUsers.map(({ _id, ...user }) => ({
             updateOne: {
                 filter: { email: user.email },
-                update: { $set: user },
+                // Seed accounts that do not exist yet without resetting credentials
+                // for users who may have changed their password.
+                update: { $setOnInsert: user },
                 upsert: true
             }
         }));

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function ViewFeedback() {
     const [feedback, setFeedback] = useState([]);
@@ -49,7 +50,8 @@ function ViewFeedback() {
             {feedback.length === 0 && !error ? (
                 <p>No feedback found.</p>
             ) : (
-                <table border="1" cellPadding="10">
+                <ManagementTableTools records={feedback}>{(visibleRows) => (
+<table border="1" cellPadding="10">
                     <thead>
                         <tr>
                             <th>Post</th>
@@ -59,7 +61,7 @@ function ViewFeedback() {
                     </thead>
 
                     <tbody>
-                        {feedback.map((item) => (
+                        {visibleRows.map((item) => (
                             <tr key={item._id}>
                                 <td>
                                     {item.postId?.postTitle || item.postId}
@@ -75,7 +77,10 @@ function ViewFeedback() {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                
+</table>
+                
+)}</ManagementTableTools>
             )}
         </div>
     );

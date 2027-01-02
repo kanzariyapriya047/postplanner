@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function ManageAssignments() {
     const [assignments, setAssignments] = useState([]);
@@ -39,7 +40,8 @@ function ManageAssignments() {
             {assignments.length === 0 && !error ? (
                 <p>No assignments found.</p>
             ) : (
-                <table border="1" cellPadding="10">
+                <ManagementTableTools records={assignments}>{(visibleRows) => (
+<table border="1" cellPadding="10">
                     <thead>
                         <tr>
                             <th>Post Title</th>
@@ -49,7 +51,7 @@ function ManageAssignments() {
                     </thead>
 
                     <tbody>
-                        {assignments.map((item) => (
+                        {visibleRows.map((item) => (
                             <tr key={item._id}>
                                 <td>
                                     {item.postId?.postTitle ||
@@ -67,7 +69,10 @@ function ManageAssignments() {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                
+</table>
+                
+)}</ManagementTableTools>
             )}
         </div>
     );

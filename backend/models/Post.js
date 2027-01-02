@@ -47,6 +47,10 @@ const postSchema = new mongoose.Schema({
     createdDate: {
         type: Date,
         default: Date.now
+    },
+    publishedAt: {
+        type: Date,
+        default: null
     }
 });
 

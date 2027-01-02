@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function PostCalendar() {
     const [calendar, setCalendar] = useState([]);
@@ -39,7 +40,8 @@ function PostCalendar() {
             {calendar.length === 0 && !error ? (
                 <p>No calendar posts found.</p>
             ) : (
-                <table border="1" cellPadding="10">
+                <ManagementTableTools records={calendar}>{(visibleRows) => (
+<table border="1" cellPadding="10">
                     <thead>
                         <tr>
                             <th>Post Title</th>
@@ -51,7 +53,7 @@ function PostCalendar() {
                     </thead>
 
                     <tbody>
-                        {calendar.map((item) => (
+                        {visibleRows.map((item) => (
                             <tr key={item._id}>
                                 <td>{item.postId?.postTitle || "Not available"}</td>
                                 <td>{item.channelId?.channelName || "Not available"}</td>
@@ -65,7 +67,10 @@ function PostCalendar() {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                
+</table>
+                
+)}</ManagementTableTools>
             )}
         </div>
     );

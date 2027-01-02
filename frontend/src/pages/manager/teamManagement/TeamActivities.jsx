@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function TeamActivities() {
     const [activities, setActivities] = useState([]);
@@ -39,7 +40,8 @@ function TeamActivities() {
             {activities.length === 0 && !error ? (
                 <p>No team activities found.</p>
             ) : (
-                <table border="1" cellPadding="10">
+                <ManagementTableTools records={activities}>{(visibleRows) => (
+<table border="1" cellPadding="10">
                     <thead>
                         <tr>
                             <th>User Name</th>
@@ -50,7 +52,7 @@ function TeamActivities() {
                     </thead>
 
                     <tbody>
-                        {activities.map((item) => (
+                        {visibleRows.map((item) => (
                             <tr key={item._id}>
                                 <td>
                                     {item.userId?.name || "Not available"}
@@ -68,7 +70,10 @@ function TeamActivities() {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                
+</table>
+                
+)}</ManagementTableTools>
             )}
         </div>
     );

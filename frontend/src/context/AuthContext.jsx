@@ -1,4 +1,4 @@
-import { createContext, useState } from "react";
+import { createContext, useCallback, useState } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../utils/constants";
 
@@ -16,6 +16,13 @@ function getTokenUserId(token) {
     } catch {
         return "";
     }
+}
+
+function getValidUserId(...values) {
+    const value = values.find((candidate) => candidate !== undefined && candidate !== null && String(candidate).trim() !== "");
+    if (value === undefined) return "";
+    const id = String(value).trim();
+    return id.toLowerCase() === "undefined" || id.toLowerCase() === "null" ? "" : id;
 }
 
 function isTokenExpired(token) {
@@ -41,7 +48,7 @@ function loadStoredUser() {
 
     try {
         const storedUser = JSON.parse(localStorage.getItem("user")) || {};
-        const userId = storedUser._id || storedUser.id || storedUser.userId || getTokenUserId(token);
+        const userId = getValidUserId(storedUser._id, storedUser.id, storedUser.userId, getTokenUserId(token));
         if (!userId) return storedUser;
         const normalizedUser = { ...storedUser, id: String(userId), userId: String(userId) };
         localStorage.setItem("user", JSON.stringify(normalizedUser));
@@ -59,7 +66,7 @@ export const AuthProvider = ({ children }) => {
     const login = async (email, password) => {
         const response = await axios.post(API_BASE_URL + "/auth/login", { email, password });
         const { token, data } = response.data;
-        const userId = data._id || data.id || data.userId || getTokenUserId(token);
+        const userId = getValidUserId(data._id, data.id, data.userId, getTokenUserId(token));
         const normalizedUser = userId
             ? { ...data, id: String(userId), userId: String(userId) }
             : data;
@@ -72,13 +79,13 @@ export const AuthProvider = ({ children }) => {
         return normalizedUser;
     };
 
-    const logout = () => {
+    const logout = useCallback(() => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
         delete axios.defaults.headers.common["Authorization"];
         setToken(null);
         setUser(null);
-    };
+    }, []);
 
     return <AuthContext.Provider value={{ user, token, login, logout }}>{children}</AuthContext.Provider>;
 };

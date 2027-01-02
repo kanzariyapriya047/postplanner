@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function MyPosts() {
     const [posts, setPosts] = useState([]);
@@ -44,7 +45,8 @@ function MyPosts() {
 
             {error && <p>{error}</p>}
 
-            <table border="1" cellPadding="10">
+            <ManagementTableTools records={posts}>{(visibleRows) => (
+<table border="1" cellPadding="10">
                 <thead>
                     <tr>
                         <th>Post Title</th>
@@ -56,7 +58,7 @@ function MyPosts() {
                 </thead>
 
                 <tbody>
-                    {posts.map((post) => (
+                    {visibleRows.map((post) => (
                         <tr key={post._id || post.id}>
                             <td>{post.postTitle}</td>
                             <td>{post.caption}</td>
@@ -74,7 +76,10 @@ function MyPosts() {
                         </tr>
                     ))}
                 </tbody>
-            </table>
+            
+</table>
+            
+)}</ManagementTableTools>
 
             {posts.length === 0 && !error && (
                 <p>No posts found.</p>

@@ -16,7 +16,6 @@ const ChangePassword = () => {
         confirmPassword: ""
     });
 
-    const [message, setMessage] = useState("");
     const [error, setError] = useState("");
 
     const handleChange = (e) => {
@@ -31,7 +30,6 @@ const ChangePassword = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        setMessage("");
         setError("");
 
         if (formData.newPassword !== formData.confirmPassword) {
@@ -59,15 +57,11 @@ const ChangePassword = () => {
                 }
             );
 
-            setMessage(response.data.message || "Password changed successfully.");
-
-            setFormData({
-                currentPassword: "",
-                newPassword: "",
-                confirmPassword: ""
+            logout();
+            navigate("/login", {
+                replace: true,
+                state: { passwordChanged: true }
             });
-
-            setTimeout(() => navigate(profilePath, { replace: true, state: { passwordChanged: true } }), 1000);
 
         } catch (err) {
             if (err.response?.status === 401) {
@@ -124,10 +118,6 @@ const ChangePassword = () => {
                         Update Password
                     </button>
                 </form>
-
-                {message && (
-                    <p className="success-message">{message}</p>
-                )}
 
                 {error && (
                     <p className="error-message">{error}</p>

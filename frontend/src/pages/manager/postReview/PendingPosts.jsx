@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import { API_BASE_URL } from "../../../utils/constants";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function PendingPosts() {
     const [posts, setPosts] = useState([]);
@@ -46,7 +47,8 @@ function PendingPosts() {
             {posts.length === 0 && !error ? (
                 <p>No pending posts found.</p>
             ) : (
-                <table border="1" cellPadding="10">
+                <ManagementTableTools records={posts}>{(visibleRows) => (
+<table border="1" cellPadding="10">
                     <thead>
                         <tr>
                             <th>Post Title</th>
@@ -58,7 +60,7 @@ function PendingPosts() {
                     </thead>
 
                     <tbody>
-                        {posts.map((post) => (
+                        {visibleRows.map((post) => (
                             <tr key={post._id}>
                                 <td>{post.postTitle}</td>
                                 <td>{post.caption}</td>
@@ -72,7 +74,10 @@ function PendingPosts() {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                
+</table>
+                
+)}</ManagementTableTools>
             )}
         </div>
     );

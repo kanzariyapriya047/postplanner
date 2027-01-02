@@ -1,19 +1,27 @@
 
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../../../utils/constants";
+import { AuthContext } from "../../../context/AuthContext";
+import ManagementTableTools from "../../../components/common/ManagementTableTools";
 
 function PublishedPosts() {
+    const { token, logout } = useContext(AuthContext);
+    const navigate = useNavigate();
     const [posts, setPosts] = useState([]);
     const [error, setError] = useState("");
 
     useEffect(() => {
         const fetchPosts = async () => {
-            try {
-                const token = localStorage.getItem("token");
+            if (!token) {
+                navigate("/login", { replace: true, state: { sessionExpired: true } });
+                return;
+            }
 
+            try {
                 const response = await axios.get(
-                    `${API_BASE_URL}/publishing`,
+                    `${API_BASE_URL}/publishing/published`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`
@@ -21,16 +29,16 @@ function PublishedPosts() {
                     }
                 );
 
-                const allPosts = response.data.data || response.data;
-
-                setPosts(
-                    allPosts.filter(
-                        (post) =>
-                            post.status === "Published" ||
-                            post.postStatus === "Published"
-                    )
-                );
+                setPosts(response.data.data || response.data);
             } catch (error) {
+                if (error.response?.status === 401) {
+                    logout();
+                    navigate("/login", {
+                        replace: true,
+                        state: { sessionExpired: true }
+                    });
+                    return;
+                }
                 setError(
                     error.response?.data?.message ||
                     "Unable to load published posts."
@@ -39,7 +47,7 @@ function PublishedPosts() {
         };
 
         fetchPosts();
-    }, []);
+    }, [logout, navigate, token]);
 
     return (
         <div>
@@ -47,7 +55,17 @@ function PublishedPosts() {
 
             {error && <p>{error}</p>}
 
-            <table border="1" cellPadding="10">
+            <ManagementTableTools
+                records={posts}
+                searchKeys={["postTitle", "channelId.channelName", "postCategory"]}
+                stats={[
+                    { label: "Published Posts", value: posts.length, icon: "check", tone: "green" },
+                    { label: "Channels", value: new Set(posts.map((post) => post.channelId?.channelName).filter(Boolean)).size, icon: "share", tone: "blue" },
+                    { label: "Published Today", value: posts.filter((post) => { const date = new Date(post.publishedAt || post.publishedDate); return !Number.isNaN(date.getTime()) && date.toDateString() === new Date().toDateString(); }).length, icon: "calendar", tone: "purple" }
+                ]}
+                filters={[{ key: "channelId.channelName", label: "All Channels", options: [...new Set(posts.map((post) => post.channelId?.channelName).filter(Boolean))].map((name) => ({ value: name, label: name })) }]}
+                sortOptions={[{ value: "newest", label: "Sort by: Newest First", key: "publishedAt", direction: "desc" }, { value: "oldest", label: "Sort by: Oldest First", key: "publishedAt", direction: "asc" }, { value: "title", label: "Sort by: Post Title", key: "postTitle", direction: "asc" }]}
+            >{(visiblePosts) => <table className="management-table">
                 <thead>
                     <tr>
                         <th>Post Title</th>
@@ -58,7 +76,7 @@ function PublishedPosts() {
                 </thead>
 
                 <tbody>
-                    {posts.map((post) => (
+                    {visiblePosts.map((post) => (
                         <tr key={post._id || post.id}>
                             <td>
                                 {post.postTitle || post.postId?.postTitle || "N/A"}
@@ -67,21 +85,19 @@ function PublishedPosts() {
                                 {post.channelName || post.channelId?.channelName || "N/A"}
                             </td>
                             <td>
-                                {post.publishedDate
-                                    ? new Date(post.publishedDate).toLocaleDateString()
+                                {post.publishedAt || post.publishedDate
+                                    ? new Date(post.publishedAt || post.publishedDate).toLocaleDateString()
                                     : post.scheduledDate
                                         ? new Date(post.scheduledDate).toLocaleDateString()
                                         : "N/A"}
                             </td>
-                            <td>{post.status || post.postStatus}</td>
+                            <td><span className="management-status-badge status-published"><i aria-hidden="true" />{post.status || post.postStatus}</span></td>
                         </tr>
                     ))}
+                    {visiblePosts.length === 0 && <tr><td className="management-empty" colSpan="4">No published posts match these search and filter settings.</td></tr>}
                 </tbody>
-            </table>
+            </table>}</ManagementTableTools>
 
-            {posts.length === 0 && !error && (
-                <p>No published posts found.</p>
-            )}
         </div>
     );
 }
